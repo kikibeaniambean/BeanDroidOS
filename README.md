@@ -3,9 +3,10 @@
 A lightweight, hardware-accelerated custom Android desktop shell and system-wide overlay experience built from scratch using native Java (`WindowManager`, `NotificationListenerService`, `SoundPool` PCM synthesis) + WebView + Magisk integration.
 
 > [!WARNING]
-> **USE THE AUTOMATED DEPLOY SCRIPT (`deploy.sh` / `deploy.ps1`)!**
-> This project is **intended to be installed via the automated deploy scripts**, which automatically compile, sign, grant `SYSTEM_ALERT_WINDOW` + `NotificationListenerService` AppOps, configure instant power-button locking, and create the required Magisk module (`qemu.hw.mainkeys=1` + SurfaceFlinger blur).
-> **Manual APK installation is NOT for beginners** — installing the standalone APK from Releases without manually running those ADB/root commands will leave system overlays, notifications, and navigation bar replacement non-functional.
+> **MAGISK (ROOT) + AUTOMATED DEPLOY SCRIPT REQUIRED!**
+> * **You MUST have Magisk (root) installed on your device** — Beandroid OS relies on root (`su`) and a custom Magisk module (`beannavbar`) to hide the stock navigation bar (`qemu.hw.mainkeys=1`), enable SurfaceFlinger GPU window blur, block the stock shade (`SSIB`), and control system toggles/navigation keys.
+> * **Use the automated deploy script (`deploy.sh` / `deploy.ps1`)** to install! It automatically compiles, signs, grants `SYSTEM_ALERT_WINDOW` + `NotificationListenerService` AppOps, configures instant power-button locking, and provisions the `beannavbar` Magisk module.
+> * **Manual APK installation is NOT for beginners** — installing the standalone APK from Releases without Magisk and manual ADB/root provisioning will leave overlays, notifications, and navigation bar replacement broken.
 
 ---
 
@@ -13,7 +14,7 @@ A lightweight, hardware-accelerated custom Android desktop shell and system-wide
 
 * **`main` branch:** Clean, zero-binary source code (`src/`, `assets/`, `AndroidManifest.xml`) + automated cross-platform build scripts (`deploy.sh` for Linux/macOS, `deploy.ps1` for Windows).
 * **`archive/`:** Archived snapshots of earlier source builds.
-* **[Releases](../../releases):** Pre-compiled, signed **`BeandroidOS-17.0.apk`** binaries *(for advanced users who prefer manual ADB/root provisioning)*.
+* **[Releases](../../releases):** Pre-compiled, signed **`BeandroidOS-17.0.apk`** binaries *(for advanced rooted users who prefer manual ADB/root provisioning)*.
 
 ---
 
@@ -36,7 +37,7 @@ A lightweight, hardware-accelerated custom Android desktop shell and system-wide
 
 ---
 
-## 🚀 1-Command Build & Wireless Deploy (Recommended)
+## 🚀 1-Command Build & Wireless Deploy (Requires Magisk + USB/Wireless ADB)
 
 ### Linux / macOS (`deploy.sh`)
 ```bash
@@ -52,7 +53,7 @@ chmod +x deploy.sh
 ### What the Deploy Script Automates
 1. Compiles resources (`aapt2`), Java sources (`javac --release 8`), DEX bytecode (`d8`), aligns (`zipalign`), and signs `BeandroidLauncher.apk` (`apksigner` — auto-generating a local `bean_debug.jks` keystore if missing).
 2. Connects over wireless ADB, installs the APK, grants `SYSTEM_ALERT_WINDOW` and `NotificationListenerService` permissions, and sets **Beandroid OS 17.0** as the default Home launcher.
-3. Configures instant power-button locking and automatically provisions the **`beannavbar` Magisk module** (`qemu.hw.mainkeys=1` + `ro.surface_flinger.supports_background_blur=1`) on rooted devices.
+3. Configures instant power-button locking and automatically provisions the **`beannavbar` Magisk module** (`qemu.hw.mainkeys=1` + `ro.surface_flinger.supports_background_blur=1`) — reboot once after initial setup to hide the stock navigation bar.
 
 ---
 
