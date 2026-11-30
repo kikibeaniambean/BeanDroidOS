@@ -71,4 +71,4 @@ chmod +x deploy.sh
 
 ## 📄 License & Attributions
 * **Beandroid OS Source Code:** Released under the **MIT License** (see `LICENSE`).
-* **Monochrome Icon Pack:** Sourced from **[Lawnicons](https://://github.comLawnchairLauncher/lawnicons)** by the Lawnchair Team and contributors, licensed under the **Apache License 2.0** (see `LICENSE-APACHE-2.0.txt` and `NOTICE`).
+* **Monochrome Icon Pack:** Sourced from **[Lawnicons](https://://github.comuser-attachments/assets/LawnchairLauncher/lawnicons)** by the Lawnchair Team and contributors, licensed under the **Apache License 2.0** (see `LICENSE-APACHE-2.0.txt` and `NOTICE`).
