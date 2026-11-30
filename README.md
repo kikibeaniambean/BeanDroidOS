@@ -1,9 +1,9 @@
 # 🌱 Beandroid OS 17.1 (BOSP 17.1)
 
-<img width="1280" height="800" alt="shade" src="https://://github.comuser-attachments/assets/235e61e0-af17-4277-a412-a4cbf462c05b" />
-<img width="1280" height="800" alt="desktop_folders" src="https://://github.comuser-attachments/assets/06ab56c5-1535-4d99-9f08-febd748d03dd" />
-<img width="1280" height="800" alt="lock" src="https://://github.comuser-attachments/assets/9eec76aa-6324-4c8b-9303-394cbfd8a68c" />
-<img width="1280" height="800" alt="desktop" src="https://://github.comuser-attachments/assets/eed35913-8a7c-4232-9a8e-4180122a494f" />
+<img width="1280" height="800" alt="shade" src="https://github.com/user-attachments/assets/235e61e0-af17-4277-a412-a4cbf462c05b" />
+<img width="1280" height="800" alt="desktop_folders" src="https://github.com/user-attachments/assets/06ab56c5-1535-4d99-9f08-febd748d03dd" />
+<img width="1280" height="800" alt="lock" src="https://github.com/user-attachments/assets/9eec76aa-6324-4c8b-9303-394cbfd8a68c" />
+<img width="1280" height="800" alt="desktop" src="https://github.com/user-attachments/assets/eed35913-8a7c-4232-9a8e-4180122a494f" />
 
 A lightweight, hardware-accelerated custom Android desktop shell and system-wide overlay experience built from scratch using native Java (`WindowManager`, `NotificationListenerService`, `SoundPool` PCM synthesis) + WebView + Magisk integration.
 
