@@ -101,9 +101,11 @@ public class BeanNavService extends Service {
         bottomStrip = new View(this);
         bottomStrip.setBackgroundColor(Color.TRANSPARENT);
         bottomStrip.setOnTouchListener((v, ev) -> {
+            if (barShown) return false;
             int act = ev.getActionMasked();
             if (act == MotionEvent.ACTION_DOWN) { botStartY = ev.getRawY(); return true; }
-            if ((act == MotionEvent.ACTION_MOVE || act == MotionEvent.ACTION_UP) && (ev.getRawY() - botStartY) < -16f) {
+            if (act == MotionEvent.ACTION_MOVE && (botStartY - ev.getRawY()) > 24f) {
+                botStartY = ev.getRawY();
                 showNavTemp();
                 return true;
             }
@@ -271,8 +273,8 @@ public class BeanNavService extends Service {
         TextView t = new TextView(this); t.setText(l); t.setTextColor(Color.parseColor(h)); t.setTextSize(15f); t.setTypeface(Typeface.DEFAULT_BOLD); t.setGravity(Gravity.CENTER);
         GradientDrawable g = new GradientDrawable(); g.setColor(Color.parseColor("#18FFFFFF")); g.setCornerRadius(16f); g.setStroke(2, Color.parseColor("#28FFFFFF")); t.setBackground(g);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, 48, 1f); p.setMargins(8, 0, 8, 0); t.setLayoutParams(p);         t.setOnClickListener(v -> {
-            v.animate().scaleX(0.84f).scaleY(0.84f).setDuration(75).withEndAction(() ->
-                v.animate().scaleX(1f).scaleY(1f).setDuration(160).setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start()
+            v.animate().scaleX(0.84f).scaleY(0.84f).setDuration(45).withEndAction(() ->
+                v.animate().scaleX(1f).scaleY(1f).setDuration(90).setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start()
             ).start();
             playToneId(sfxClick); c.onClick(v);
         }); return t;
@@ -282,8 +284,8 @@ public class BeanNavService extends Service {
         GradientDrawable g = new GradientDrawable(); g.setColor(Color.parseColor("#1AFFFFFF")); g.setCornerRadius(22f); g.setStroke(2, Color.parseColor("#28FFFFFF")); t.setBackground(g);
         LinearLayout.LayoutParams p = flex ? new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f) : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         p.setMargins(8, 0, 8, 0); t.setLayoutParams(p);         t.setOnClickListener(v -> {
-            v.animate().scaleX(0.84f).scaleY(0.84f).setDuration(75).withEndAction(() ->
-                v.animate().scaleX(1f).scaleY(1f).setDuration(160).setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start()
+            v.animate().scaleX(0.84f).scaleY(0.84f).setDuration(45).withEndAction(() ->
+                v.animate().scaleX(1f).scaleY(1f).setDuration(90).setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start()
             ).start();
             playToneId(sfxClick); c.onClick(v);
         }); return t;

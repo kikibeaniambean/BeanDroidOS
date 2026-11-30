@@ -18,6 +18,48 @@ import java.io.*;
 import java.util.*;
 
 public class MainActivity extends Activity {
+    private java.util.Map<String, String> localLawnMap = null;
+    private final java.util.Map<String, String> svgCache = new java.util.HashMap<>();
+    private String getBundledLawnSvg(String pkg, String accentHex) {
+        String ck = pkg + "|" + accentHex;
+        if (svgCache.containsKey(ck)) return svgCache.get(ck);
+        try {
+            if (localLawnMap == null) {
+                localLawnMap = new java.util.HashMap<>();
+                java.io.InputStream is = getAssets().open("lawnicons/appfilter.xml");
+                org.xmlpull.v1.XmlPullParser xp = android.util.Xml.newPullParser();
+                xp.setInput(is, "UTF-8");
+                int ev = xp.getEventType();
+                while (ev != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+                    if (ev == org.xmlpull.v1.XmlPullParser.START_TAG && "item".equals(xp.getName())) {
+                        String comp = xp.getAttributeValue(null, "component");
+                        String draw = xp.getAttributeValue(null, "drawable");
+                        if (comp != null && draw != null && comp.startsWith("ComponentInfo{")) {
+                            int slash = comp.indexOf('/');
+                            if (slash > 14) localLawnMap.put(comp.substring(14, slash), draw);
+                        }
+                    }
+                    ev = xp.next();
+                }
+                is.close();
+            }
+            String drawName = localLawnMap.get(pkg);
+            if (drawName == null) return null;
+            java.io.InputStream sis = getAssets().open("lawnicons/svgs/" + drawName + ".svg");
+            java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int r;
+            while ((r = sis.read(chunk)) != -1) baos.write(chunk, 0, r);
+            sis.close();
+            String svg = baos.toString("UTF-8").replaceAll("<!--[\\s\\S]*?-->", "").replaceAll("<\\?xml[^>]*\\?>", "").replaceAll("\\s+", " ").trim()
+                .replace("#000000", accentHex).replace("#000", accentHex)
+                .replace("stroke=\"black\"", "stroke=\"" + accentHex + "\"")
+                .replace("fill=\"black\"", "fill=\"" + accentHex + "\"");
+            String res = "data:image/svg+xml;base64," + android.util.Base64.encodeToString(svg.getBytes("UTF-8"), android.util.Base64.NO_WRAP);
+            svgCache.put(ck, res);
+            return res;
+        } catch (Exception e) { return null; }
+    }
     private WebView webView;
     private BroadcastReceiver screenOffReceiver;
     private static final int REQ_WALLPAPER = 404;
@@ -120,7 +162,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String getDeviceSummary() {
-            return Build.MODEL + " • BeandroidOS " + Build.VERSION.RELEASE + " (BOSP 17.0)";
+            return Build.MODEL + " • BeandroidOS " + Build.VERSION.RELEASE + " (BOSP 17.1)";
         }
 
         @JavascriptInterface
@@ -157,6 +199,7 @@ public class MainActivity extends Activity {
                 Collections.sort(apps, (a, b) -> a.loadLabel(pm).toString().compareToIgnoreCase(b.loadLabel(pm).toString()));
 
                 for (ResolveInfo ri : apps) {
+                    try {
                     String pkg = ri.activityInfo.packageName;
                     if (pkg.equals(ctx.getPackageName())) continue;
                     Drawable d = null;
@@ -164,15 +207,17 @@ public class MainActivity extends Activity {
                         int resId = packRes.getIdentifier(iconMap.get(pkg), "drawable", iconPackPkg);
                         if (resId != 0) d = packRes.getDrawable(resId, null);
                     }
-                    boolean themed = (d != null);
-                    if (d == null) d = ri.loadIcon(pm);
+                    String bundledSvg = useLawnicons ? getBundledLawnSvg(pkg, "#ffffff") : null;
+                    boolean themed = (bundledSvg != null || d != null);
+                    if (bundledSvg == null && d == null) d = ri.loadIcon(pm);
                     JSONObject obj = new JSONObject();
                     obj.put("name", ri.loadLabel(pm).toString());
                     obj.put("pkg", pkg);
                     obj.put("cat", ri.activityInfo.applicationInfo.category);
                     obj.put("themed", themed);
-                    obj.put("icon", drawableToBase64(d, themed));
+                    obj.put("icon", bundledSvg != null ? bundledSvg : drawableToBase64(d, themed));
                     arr.put(obj);
+                    } catch (Exception ignored) {}
                 }
             } catch (Exception e) {}
             return arr.toString();
@@ -208,9 +253,20 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void launchApp(String pkg) {
             try {
-                Intent l = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
-                if (l != null) { l.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); ctx.startActivity(l); }
-            } catch (Exception e) {}
+                if ("com.android.settings".equals(pkg)) {
+                    Intent si = new Intent(android.provider.Settings.ACTION_SETTINGS);
+                    si.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    startActivity(si);
+                    return;
+                }
+                Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
+                if (i != null) {
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                }
+            } catch (Exception e) {
+                try { Runtime.getRuntime().exec(new String[]{"su", "-c", "monkey -p " + pkg + " 1"}); } catch (Exception ignored) {}
+            }
         }
 
                 @JavascriptInterface

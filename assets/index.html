@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Beandroid Desktop OS 17.0</title>
+<title>Beandroid Desktop OS 17.1</title>
 <style>
   :root {
     --bg1: #071e16; --bg2: #050811; --bg3: #0f0a26;
@@ -32,8 +32,8 @@
     will-change: transform, opacity;
   }
   @keyframes beanPop {
-    0% { opacity: 0; transform: translate3d(0, 18px, 0) scale3d(0.88, 0.88, 1); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
   @keyframes modalSpring {
     0% { opacity: 0; transform: scale3d(0.90, 0.90, 1) translate3d(0, 14px, 0); }
@@ -195,13 +195,22 @@
     will-change: transform;
   }
   #lockOverlay.open { transform: translate3d(0, 0, 0); }
+
+  .desktop { position: relative; z-index: 10; padding: 54px 20px 76px; max-width: 1280px; margin: 0 auto; overflow-y: auto; height: 100vh; box-sizing: border-box; }
+  .glass-card { background: rgba(12, 18, 30, 0.78); border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+  .tab-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--accent); color: #050811; border-color: var(--accent); }
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 10px; padding-bottom: 24px; }
+  .pill-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #fff; padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .pill-btn:active { background: var(--accent); color: #050811; }
+  input::placeholder { color: #cbd5e1; opacity: 0.85; }
 </style>
 </head>
 <body>
   <div id="wpLayer"></div><div id="wpDim"></div>
 
   <div class="menubar">
-    <div class="mb-left"><span class="brand-tag">🌱 BEANDROID OS 17.0</span><span id="mbDevice">BeandroidOS • BOSP 17.0</span></div>
+    <div class="mb-left"><span class="brand-tag">🌱 BEANDROID OS 17.1</span><span id="mbDevice">BeandroidOS • BOSP 17.1</span></div>
     <div class="mb-right">
       <div class="dot" style="background:#00e676" onclick="setTheme('')"></div>
       <div class="dot" style="background:#00e5ff" onclick="setTheme('t-cyber')"></div>
@@ -240,104 +249,93 @@
       <div id="notifList" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;"></div>
     </div>
   </div>
-  <div id="settingsModal" onclick="if(event.target===this)closeSettings()" style="position:fixed;inset:0;z-index:95;background:rgba(3,6,14,0.78);display:none;justify-content:center;align-items:center;padding:18px;">
-    <div style="width:min(580px,95vw);max-height:85vh;background:rgba(12,18,30,0.97);border:1px solid rgba(255,255,255,0.22);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;">
-        <span style="font-size:18px;font-weight:900;color:var(--accent);">⚙️ Beandroid OS 17.0 Settings</span>
-        <button class="btn-xs" onclick="closeSettings()">✕ Close</button>
+  <div id="settingsModal" class="modal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;" onclick="if(event.target===this)closeSettings()">
+  <div class="modal-card" style="width:min(920px,95vw);height:min(620px,88vh);padding:0;overflow:hidden;display:flex;flex-direction:column;background:#111413;border:1px solid rgba(255,255,255,0.12);border-radius:28px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px 12px;border-bottom:1px solid rgba(255,255,255,0.07);">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;border-radius:12px;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;">⚙</div>
+        <div><div style="font-size:20px;font-weight:800;">Settings</div><div style="font-size:11px;opacity:0.65;">Beandroid OS 17.1 • BOSP Material You</div></div>
       </div>
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:12px;font-weight:800;color:var(--accent);">🎨 Appearance & Wallpaper</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-          <button class="btn-xs" onclick="setTheme('')">Bean Green</button>
-          <button class="btn-xs" onclick="setTheme('t-cyber')">Cyber</button>
-          <button class="btn-xs" onclick="setTheme('t-gold')">Gold</button>
-          <button class="btn-xs" onclick="setTheme('t-matrix')">Matrix</button>
-          <label style="font-size:11px;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.08);padding:4px 8px;border-radius:8px;">Accent <input type="color" id="setAccentPk" value="#00e676" oninput="setCustomAccent(this.value)" style="width:20px;height:20px;border:none;background:none;" /></label>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-xs" onclick="if(window.Beandroid)Beandroid.pickWallpaper();">🖼️ Pick Wallpaper</button>
-          <button class="btn-xs" onclick="clearCustomWallpaper();">🧹 Reset Wallpaper</button>
-        </div>
-        <label style="font-size:11px;display:flex;align-items:center;gap:8px;">Dimmer (<b id="dimValTxt">42%</b>) <input type="range" id="dimSlider" min="0" max="85" value="42" oninput="setWpDim(this.value)" style="flex:1;accent-color:var(--accent);" /></label>
+      <button class="pill-btn" onclick="closeSettings()" style="padding:8px 16px;border-radius:99px;">✕ Done</button>
+    </div>
+    <div style="display:flex;flex:1;overflow:hidden;flex-wrap:wrap;">
+      <div style="width:265px;min-width:220px;flex:1 1 240px;max-width:290px;padding:14px;border-right:1px solid rgba(255,255,255,0.07);overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,0.02);">
+        <input id="setSearch" oninput="filterSettingsPane(this.value)" placeholder="🔍 Search settings..." style="width:100%;box-sizing:border-box;padding:11px 16px;border-radius:99px;border:1px solid rgba(255,255,255,0.1);background:#1b201e;color:#fff;font-size:13px;margin-bottom:6px;outline:none;">
+        <div class="set-nav active" data-sec="appearance" onclick="selectSetSec('appearance',this)" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;cursor:pointer;background:rgba(0,230,118,0.16);"><span style="width:34px;height:34px;border-radius:50%;background:#00E676;color:#000;display:flex;align-items:center;justify-content:center;">🎨</span><div><div style="font-weight:700;font-size:13px;">Wallpaper & style</div><div style="font-size:11px;opacity:0.65;">Colors, Lawnicons, background</div></div></div>
+        <div class="set-nav" data-sec="display" onclick="selectSetSec('display',this)" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;cursor:pointer;"><span style="width:34px;height:34px;border-radius:50%;background:#00E5FF;color:#000;display:flex;align-items:center;justify-content:center;">🖥️</span><div><div style="font-weight:700;font-size:13px;">Display & scaling</div><div style="font-size:11px;opacity:0.65;">Resolution presets</div></div></div>
+        <div class="set-nav" data-sec="system" onclick="selectSetSec('system',this)" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;cursor:pointer;"><span style="width:34px;height:34px;border-radius:50%;background:#FFD600;color:#000;display:flex;align-items:center;justify-content:center;">🧭</span><div><div style="font-weight:700;font-size:13px;">System & gestures</div><div style="font-size:11px;opacity:0.65;">SSIB shade, SFX, PIN</div></div></div>
+        <div class="set-nav" data-sec="about" onclick="selectSetSec('about',this)" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;cursor:pointer;"><span style="width:34px;height:34px;border-radius:50%;background:#B388FF;color:#000;display:flex;align-items:center;justify-content:center;">ℹ️</span><div><div style="font-weight:700;font-size:13px;">About device</div><div style="font-size:11px;opacity:0.65;">Beandroid OS 17.1</div></div></div>
+        <div onclick="if(window.Beandroid)Beandroid.launchApp('com.android.settings')" style="margin-top:auto;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;cursor:pointer;background:rgba(255,255,255,0.06);"><span style="width:34px;height:34px;border-radius:50%;background:#2c3330;color:#fff;display:flex;align-items:center;justify-content:center;">↗</span><div><div style="font-weight:700;font-size:13px;">Android Settings</div><div style="font-size:11px;opacity:0.65;">Open stock AOSP settings</div></div></div>
       </div>
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:12px;font-weight:800;color:var(--accent);">🧩 Icons & Smart Folders</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-xs" id="setLawnBtn" onclick="toggleLawnicons();syncSettingsUI();">Toggle Lawnicons</button><button class="btn-xs" id="setSfxBtn" onclick="toggleSfx()">🔊 SFX: ON</button>
-          <button class="btn-xs" onclick="autoSortFolders(true);closeSettings();setTab('folders');">✨ Re-Sort Folders</button>
+      <div id="setRightPane" style="flex:2 1 360px;padding:20px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;">
+        <div class="set-group" data-sec="appearance" style="background:#191e1c;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">Material Accent Palette</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="pill-btn" onclick="setTheme('')">🟢 Emerald</button><button class="pill-btn" onclick="setTheme('t-cyber')">🔵 Cyan</button><button class="pill-btn" onclick="setTheme('t-gold')">🟡 Gold</button><button class="pill-btn" onclick="setTheme('t-matrix')">🟩 Matrix</button>
+            <input type="color" value="#00e676" onchange="setCustomAccent(this.value)" style="width:38px;height:34px;border:none;border-radius:12px;background:none;cursor:pointer;">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-weight:700;font-size:14px;">Themed Lawnicons</div><div style="font-size:12px;opacity:0.65;">Monochrome vector icons</div></div><button id="lawnBtn" class="pill-btn" onclick="toggleLawnicons()">Lawnicons: ON</button></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><div style="font-weight:700;font-size:14px;">Desktop Wallpaper</div></div><div style="display:flex;gap:8px;"><button class="pill-btn" onclick="if(window.Beandroid)Beandroid.pickWallpaper()">🖼️ Choose Image</button><button class="pill-btn" onclick="clearCustomWallpaper()">Reset</button></div></div>
         </div>
-        <label style="font-size:11px;display:flex;align-items:center;gap:8px;">Icon Size (<b id="iconSzTxt">84px</b>) <input type="range" id="iconSzSlider" min="54" max="104" value="84" oninput="setIconSize(this.value)" style="flex:1;accent-color:var(--accent);" /></label>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:12px;font-weight:800;color:var(--accent);">🔒 Security & System</div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <input id="newPinInput" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" style="background:rgba(0,0,0,0.45);border:1px solid var(--border);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;width:130px;user-select:text;" />
-          <button class="btn-xs" onclick="saveSettingsPin()">Save PIN</button>
-          <span id="pinSaveMsg" style="font-size:11px;color:var(--accent);"></span>
+        <div class="set-group" data-sec="display" style="background:#191e1c;border-radius:24px;padding:18px;display:none;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:13px;font-weight:700;">🌓 Wallpaper Dim</span><input id="dimSlider" type="range" min="0" max="85" value="42" oninput="setWpDim(this.value)" style="flex:1;accent-color:var(--accent);"><span id="dimValTxt" style="font-size:12px;color:var(--accent);width:38px;">42%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:13px;font-weight:700;">📐 Icon Size</span><input id="iconSzSlider" type="range" min="56" max="112" value="84" oninput="setIconSize(this.value)" style="flex:1;accent-color:var(--accent);"><span id="iconSzTxt" style="font-size:12px;color:var(--accent);width:42px;">84px</span></div>
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">Screen Resolution & Density</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="pill-btn" onclick="if(window.Beandroid)Beandroid.sysCmd('wm size 1280x800 && wm density 213')">800p Tablet</button><button class="pill-btn" onclick="if(window.Beandroid)Beandroid.sysCmd('wm size 1920x1080 && wm density 240')">1080p Crisp</button><button class="pill-btn" onclick="if(window.Beandroid)Beandroid.sysCmd('wm size reset && wm density reset')">Reset Native</button></div>
         </div>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <button class="btn-xs" onclick="if(window.Beandroid)document.getElementById('ovMsg').textContent=Beandroid.toggleOverlayNav(true)">🧭 Enable Overlay Nav Bar</button>
-          <button class="btn-xs" onclick="if(window.Beandroid)document.getElementById('ovMsg').textContent=Beandroid.toggleOverlayNav(false)">🛑 Stop Overlay</button>
-          <span id="ovMsg" style="font-size:11px;color:var(--accent);"></span>
+        <div class="set-group" data-sec="system" style="background:#191e1c;border-radius:24px;padding:18px;display:none;flex-direction:column;gap:14px;">
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">Control Shade, Audio & Lock</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-weight:700;font-size:14px;">SSIB (Block Stock Shade)</div></div><button id="ssibBtn" class="pill-btn" onclick="toggleSsib()">SSIB: ON</button></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-weight:700;font-size:14px;">Console UI Sound Effects</div></div><button id="sfxBtn" class="pill-btn" onclick="toggleSfx()">🔊 SFX: ON</button></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-weight:700;font-size:14px;">Lock Screen PIN</div></div><button class="pill-btn" onclick="localStorage.setItem('bean_pin','1234');beanToast('PIN reset to 1234')">Reset PIN</button></div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <button class="btn-xs" onclick="if(window.Beandroid)document.getElementById('resMsg').textContent=Beandroid.setDisplayRes(0,0,0)">🖥️ Native 800p</button>
-          <button class="btn-xs" onclick="if(window.Beandroid)document.getElementById('resMsg').textContent=Beandroid.setDisplayRes(1080,1920,280)">🖥️ 1080p HD</button>
-          <span id="resMsg" style="font-size:11px;color:var(--accent);"></span>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-xs" onclick="if(window.Beandroid)Beandroid.openHomeChooser();">🏠 Default Home App</button>
-          <button class="btn-xs" onclick="closeSettings();lockToggle(true);">🔒 Lock Now</button><button class="btn-xs" onclick="if(window.Beandroid)Beandroid.restartLauncher();else location.reload();">🔄 Restart Launcher</button>
+        <div class="set-group" data-sec="about" style="background:#191e1c;border-radius:24px;padding:18px;display:none;flex-direction:column;gap:10px;">
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">Device & OS Build</div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;"><span>OS Version</span><b>Beandroid OS 17.1 (BOSP 17.1)</b></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;"><span>Monochrome Icons</span><b>Lawnicons (Apache 2.0)</b></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="workspace">
-    <div class="sidebar">
-      <div class="glass-box">
-        <div class="big-clock" id="clockTxt">12:00</div>
-        <div class="sub-date" id="dateTxt">Loading...</div>
-        <div class="sys-tag" id="sysTag">AgentBean Workspace Ready</div>
+</div>
+
+<div class="desktop" style="display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:stretch;">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden;">
+      <div class="glass-card" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div id="clockTxt" style="font-size:36px;font-weight:900;letter-spacing:-1px;line-height:1;">--:--</div><div id="dateTxt" style="font-size:13px;opacity:0.75;margin-top:4px;">Loading...</div></div>
+        <div style="text-align:right;"><div style="font-size:12px;font-weight:800;color:var(--accent);">BOSP 17.1</div><div style="font-size:11px;opacity:0.7;margin-top:4px;">Rooted • GPU Ready</div></div>
       </div>
-      <div class="glass-box">
-        <div class="g-top"><span>📱 Pixel 7a Fund</span><span id="fundLabel">$0 / $231 CAD</span></div>
-        <div class="bar-track"><div class="bar-val" id="fundBar"></div></div>
-        <div class="g-actions"><span id="fundPct">0% saved</span>
-          <div style="display:flex;gap:5px;"><button class="btn-xs" onclick="addFund(-10)">-$10</button><button class="btn-xs" onclick="addFund(10)">+$10</button><button class="btn-xs" onclick="editFund()">Set</button></div>
+      <div class="glass-card" style="padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span id="fundTitleEl" onclick="editFundGoal()" title="Tap to customize goal" style="font-size:12px;font-weight:800;color:var(--accent);cursor:pointer;">📱 PIXEL 7A FUND</span><span id="fundLabel" style="font-size:12px;font-weight:800;">$0 / $231 CAD</span></div>
+        <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;"><div id="fundBar" style="height:100%;width:0%;background:var(--accent);transition:width 0.3s;"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span id="fundPct" style="font-size:11px;opacity:0.7;">0% saved</span><div style="display:flex;gap:5px;"><button class="btn-xs" onclick="addFund(10)">+$10</button><button class="btn-xs" onclick="addFund(25)">+$25</button><button class="btn-xs" onclick="editFund()">Edit $</button><button class="btn-xs" onclick="editFundGoal()">Goal</button></div></div>
+      </div>
+      <div class="glass-card" style="flex:1;padding:16px;display:flex;flex-direction:column;overflow:hidden;min-height:180px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:13px;font-weight:900;color:var(--accent);">💻 BOSP TERMINAL</span>
+          <button class="btn-xs" onclick="document.getElementById('termOut').textContent=''">Clear</button>
+        </div>
+        <pre id="termOut" style="flex:1;margin:0 0 8px;white-space:pre-wrap;font-family:monospace;font-size:12px;color:var(--accent);overflow-y:auto;">Beandroid OS 17.1 (BOSP)
+Type 'neofetch', 'apps', 'errorrp', or 'clear'
+</pre>
+        <div style="display:flex;gap:6px;align-items:center;background:rgba(0,0,0,0.35);padding:8px 12px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);">
+          <span style="color:var(--accent);font-family:monospace;font-weight:900;">$</span>
+          <input id="termIn" onkeydown="if(event.key==='Enter')runCmd()" style="flex:1;background:none;border:none;color:#fff;font-family:monospace;font-size:12px;outline:none;" placeholder="neofetch...">
         </div>
       </div>
-      <div class="term-box">
-        <div class="term-head"><span>root@beandroid:~#</span><span style="cursor:pointer" onclick="document.getElementById('termOut').textContent=''">clear</span></div>
-        <div class="term-out" id="termOut">Beandroid OS 17.0 Ready. Type 'help'.</div>
-        <div class="term-in-row"><span style="color:var(--accent);font-weight:700;">$</span><input class="term-in" id="termIn" placeholder="help, neofetch, wallpaper..." onkeydown="if(event.key==='Enter'||event.keyCode===13)runCmd()" /><button class="btn-xs" onclick="runCmd()">Run</button></div>
-      </div>
     </div>
-    <div class="app-pane">
-      <div class="app-toolbar">
-        <input class="search-in" id="searchIn" placeholder="🔍 Search apps..." oninput="renderApps()" />
-        <button class="tab-btn active" id="tabAll" onclick="setTab('all')">All Apps</button>
-        <button class="tab-btn" id="tabFolders" onclick="setTab('folders')">Folders</button>
-        <button class="tab-btn" id="lawnBtn" onclick="toggleLawnicons()">Lawnicons: ON</button>
-        <button class="tab-btn" onclick="autoSortFolders(true)">✨ Auto-Sort</button><button class="tab-btn" onclick="createFolder()">+ Folder</button>
+    <div style="display:flex;flex-direction:column;min-width:0;overflow:hidden;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="tab-btn active" id="tabAll" onclick="setTab('all')">📱 Apps</button>
+        <button class="tab-btn" id="tabFolders" onclick="setTab('folders')">📁 Folders</button>
+        <input id="searchIn" oninput="renderApps()" placeholder="🔍 Search apps..." style="flex:1;min-width:140px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,0.18);background:rgba(12,18,30,0.82);color:#fff;font-size:13px;outline:none;">
+        <button class="btn-xs" onclick="autoSortFolders(true)">✨ Auto-Sort</button>
+        <button class="btn-xs" onclick="createFolder()">+ Folder</button>
       </div>
-      <div class="grid-scroll" id="appGrid"></div>
+      <div id="appGrid" class="app-grid" style="flex:1;overflow-y:auto;"></div>
     </div>
   </div>
-  <div class="dock">
-    <div class="nav-group">
-      <button class="nav-pill" onclick="if(window.Beandroid)Beandroid.navKey(4);else onAndroidBack();" title="Back">◁</button>
-      <button class="nav-pill" style="border-color:var(--accent);color:var(--accent);" onclick="onBeanHome()" title="Beandroid Home">○</button>
-      <button class="nav-pill" onclick="if(window.Beandroid)Beandroid.navKey(187);" title="Recent Apps">▢</button>
-    </div>
-    <div class="nav-group">
-      <button class="nav-pill" onclick="onBeanHome()">🚀 Apps</button>
-      <button class="nav-pill" onclick="setTab('folders')">📁 Folders</button>
-      <button class="nav-pill" onclick="openSettings()">⚙️ Settings</button>
-      <button class="nav-pill" onclick="lockToggle(true)">🔒</button>
-    </div>
-  </div>
-  <div id="folderModal" onclick="if(event.target===this)closeFolder()">
+<div id="folderModal" onclick="if(event.target===this)closeFolder()">
     <div class="folder-win">
       <div class="fw-head"><span class="fw-title" id="fwTitle">Folder</span>
         <div style="display:flex;gap:6px;"><button class="btn-xs" id="fwEditBtn" onclick="toggleFolderEdit()">Edit Apps</button><button class="btn-xs" style="background:#ef4444;border-color:#ef4444;" onclick="deleteCurrentFolder()">Delete</button><button class="btn-xs" onclick="closeFolder()">✕</button></div>
@@ -346,7 +344,7 @@
     </div>
   </div>
   <div id="lockOverlay">
-    <div style="margin-top:16px;"><div style="font-size:13px;color:var(--accent);font-weight:800;">BEANDROID OS 17.0 LOCKED</div><div style="font-size:56px;font-weight:900;margin-top:4px;" id="lockClock">12:00</div><div style="font-size:14px;color:#94a3b8;" id="lockDate">Enter PIN to unlock</div></div>
+    <div style="margin-top:16px;"><div style="font-size:13px;color:var(--accent);font-weight:800;">BEANDROID OS 17.1 LOCKED</div><div style="font-size:56px;font-weight:900;margin-top:4px;" id="lockClock">12:00</div><div style="font-size:14px;color:#94a3b8;" id="lockDate">Enter PIN to unlock</div></div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
       <div id="pinDots" style="font-size:22px;letter-spacing:8px;min-height:30px;color:var(--accent);font-weight:900;">○ ○ ○ ○</div>
       <div style="display:grid;grid-template-columns:repeat(3,68px);gap:10px;">
@@ -367,10 +365,13 @@
     <div style="font-size:12px;color:#64748b;">Default PIN: 0000 (Change in ⋮ menu)</div>
   </div>
 <script>
+  window._beanErrs = [];
+  window.addEventListener('error', e => window._beanErrs.push('JS Error: ' + e.message + ' (line ' + e.lineno + ')'));
+  window.addEventListener('unhandledrejection', e => window._beanErrs.push('Promise Error: ' + e.reason));
+
   let allApps = [], useLawnicons = localStorage.getItem('bean_lawnicons') !== 'false', currentTab = 'all';
   let folders = JSON.parse(localStorage.getItem('bean_folders') || '[{"name":"Games","pkgs":[]},{"name":"Media & Tools","pkgs":[]}]');
-  let activeFolderIdx = -1, folderEditMode = false, fundSaved = parseFloat(localStorage.getItem('bean_fund') || '0');
-  const FUND_GOAL = 231;
+  let activeFolderIdx = -1, folderEditMode = false, fundSaved = parseFloat(localStorage.getItem('bean_fund') || '0'), fundGoal = parseFloat(localStorage.getItem('bean_fund_goal') || '231'), fundTitle = localStorage.getItem('bean_fund_title') || 'PIXEL 7A FUND';
 
   function updateClock() {
     const now = new Date(), t = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), d = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
@@ -433,8 +434,25 @@
     if (!list.length) { box.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:12px;">No active notifications</div>'; return; }
     box.innerHTML = list.map(n => '<div style="background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:14px;padding:10px 12px;"><div style="font-size:11px;color:var(--accent);font-weight:700;">' + n.pkg + '</div><div style="font-size:13px;font-weight:800;">' + n.title + '</div><div style="font-size:12px;color:#cbd5e1;">' + n.text + '</div></div>').join('');
   }
-  function openSettings() { beanSfx(540, 880, 0.12, 'triangle'); syncSettingsUI(); document.getElementById('settingsModal').style.display = 'flex'; }
-  function closeSettings() { beanSfx(720, 380, 0.10, 'triangle'); document.getElementById('settingsModal').style.display = 'none'; }
+  function selectSetSec(sec, el) {
+    try { beanSfx(520, 780, 0.08, 'sine'); } catch (e) {}
+    document.querySelectorAll('.set-nav').forEach(n => n.style.background = 'transparent');
+    if (el) el.style.background = 'rgba(0,230,118,0.16)';
+    document.querySelectorAll('.set-group').forEach(g => g.style.display = (g.dataset.sec === sec) ? 'flex' : 'none');
+  }
+  function filterSettingsPane(q) {
+    q = (q || '').toLowerCase().trim();
+    if (!q) { selectSetSec('appearance', document.querySelector('.set-nav[data-sec="appearance"]')); return; }
+    document.querySelectorAll('.set-group').forEach(g => {
+      g.style.display = g.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+  }
+  function openSettings() {
+    try { beanSfx(540, 880, 0.12, 'triangle'); } catch (e) {}
+    const m = document.getElementById('settingsModal');
+    if (m) m.style.display = 'flex';
+  }
+  function closeSettings() { const m = document.getElementById('settingsModal'); if (m) m.style.display = 'none'; beanSfx(720, 380, 0.10, 'triangle'); document.getElementById('settingsModal').style.display = 'none'; }
   function syncSettingsUI() {
     document.getElementById('setLawnBtn').textContent = 'Lawnicons: ' + (useLawnicons ? 'ON' : 'OFF');
     if (document.getElementById('setSfxBtn')) document.getElementById('setSfxBtn').textContent = '🔊 SFX: ' + (sfxOn ? 'ON' : 'OFF');
@@ -442,8 +460,8 @@
     const dm = localStorage.getItem('bean_dim') || '42'; document.getElementById('dimSlider').value = dm; document.getElementById('dimValTxt').textContent = dm + '%';
     const sz = localStorage.getItem('bean_iconsz') || '84'; document.getElementById('iconSzSlider').value = sz; document.getElementById('iconSzTxt').textContent = sz + 'px';
   }
-  function setWpDim(v) { localStorage.setItem('bean_dim', v); document.getElementById('wpDim').style.background = 'rgba(4,7,15,' + (v / 100) + ')'; document.getElementById('dimValTxt').textContent = v + '%'; }
-  function setIconSize(px) { localStorage.setItem('bean_iconsz', px); document.getElementById('iconSzTxt').textContent = px + 'px'; document.querySelectorAll('.icon-wrap, .folder-tile').forEach(el => { el.style.width = px + 'px'; el.style.height = px + 'px'; }); }
+  function setWpDim(v) { localStorage.setItem('bean_dim', v); document.getElementById('wpDim').style.background = 'rgba(4,7,15,' + (v / 100) + ')'; if(document.getElementById('dimValTxt'))document.getElementById('dimValTxt').textContent = v + '%'; }
+  function setIconSize(px) { localStorage.setItem('bean_iconsz', px); if(document.getElementById('iconSzTxt'))document.getElementById('iconSzTxt').textContent = px + 'px'; document.querySelectorAll('.icon-wrap, .folder-tile').forEach(el => { el.style.width = px + 'px'; el.style.height = px + 'px'; }); }
   function saveSettingsPin() { const np = document.getElementById('newPinInput').value.trim(), msg = document.getElementById('pinSaveMsg'); if (/^\d{4}$/.test(np)) { beanPin = np; localStorage.setItem('bean_pin', beanPin); document.getElementById('newPinInput').value = ''; msg.textContent = '✅ Saved!'; } else msg.textContent = '❌ 4 digits'; }
   function toggleQuickMenu() { openSettings(); }
 
@@ -452,29 +470,49 @@
     const url = Beandroid.getCustomWallpaperUrl(), wp = document.getElementById('wpLayer');
     wp.style.backgroundImage = url ? ('url("' + url + '")') : 'none'; wp.style.opacity = url ? '1' : '0';
   }
-  function clearCustomWallpaper() { if (window.Beandroid) Beandroid.clearWallpaper(); applyWallpaper(); }
+  function clearCustomWallpaper() { if (window.Beandroid) Beandroid.clearCustomWallpaper(); applyWallpaper(); }
 
   function updateFundUI() {
-    fundSaved = Math.max(0, Math.round(fundSaved * 100) / 100); localStorage.setItem('bean_fund', fundSaved);
-    const pct = Math.min(100, Math.round((fundSaved / FUND_GOAL) * 100));
-    document.getElementById('fundLabel').textContent = '$' + fundSaved + ' / $' + FUND_GOAL + ' CAD';
+    fundSaved = Math.max(0, Math.round(fundSaved * 100) / 100);
+    fundGoal = Math.max(1, Math.round(fundGoal * 100) / 100);
+    localStorage.setItem('bean_fund', fundSaved);
+    localStorage.setItem('bean_fund_goal', fundGoal);
+    localStorage.setItem('bean_fund_title', fundTitle);
+    const pct = Math.min(100, Math.round((fundSaved / fundGoal) * 100));
+    if (document.getElementById('fundTitleEl')) document.getElementById('fundTitleEl').textContent = '📱 ' + fundTitle;
+    document.getElementById('fundLabel').textContent = '$' + fundSaved + ' / $' + fundGoal;
     document.getElementById('fundBar').style.width = pct + '%'; document.getElementById('fundPct').textContent = pct + '% saved';
   }
   function addFund(d) { fundSaved += d; updateFundUI(); }
-  function editFund() { const v = prompt('Pixel 7a fund ($ CAD):', fundSaved); if (v !== null && !isNaN(parseFloat(v))) { fundSaved = parseFloat(v); updateFundUI(); } }
+  function editFund() {
+    const v = prompt('Current saved amount ($):', fundSaved);
+    if (v !== null && !isNaN(parseFloat(v))) { fundSaved = parseFloat(v); updateFundUI(); }
+  }
+  function editFundGoal() {
+    const t = prompt('Goal title (e.g. PIXEL 7A FUND):', fundTitle);
+    if (t && t.trim()) fundTitle = t.trim().toUpperCase();
+    const g = prompt('Target goal amount ($):', fundGoal);
+    if (g !== null && !isNaN(parseFloat(g)) && parseFloat(g) > 0) fundGoal = parseFloat(g);
+    updateFundUI();
+  }
   updateFundUI();
 
   function toggleLawnicons() {
     useLawnicons = !useLawnicons; localStorage.setItem('bean_lawnicons', useLawnicons);
     document.body.classList.toggle('lawnicons-on', useLawnicons);
-    document.getElementById('lawnBtn').textContent = 'Lawnicons: ' + (useLawnicons ? 'ON' : 'OFF'); loadApps();
+    if(document.getElementById('lawnBtn'))document.getElementById('lawnBtn').textContent = 'Lawnicons: ' + (useLawnicons ? 'ON' : 'OFF'); loadApps();
   }
   function loadApps() {
     document.body.classList.toggle('lawnicons-on', useLawnicons);
-    document.getElementById('lawnBtn').textContent = 'Lawnicons: ' + (useLawnicons ? 'ON' : 'OFF');
+    if(document.getElementById('lawnBtn'))document.getElementById('lawnBtn').textContent = 'Lawnicons: ' + (useLawnicons ? 'ON' : 'OFF');
     if (window.Beandroid) {
       document.getElementById('mbDevice').textContent = Beandroid.getDeviceSummary();
-      try { allApps = JSON.parse(Beandroid.getInstalledApps(useLawnicons)); } catch (e) { allApps = []; }
+      try {
+        allApps = JSON.parse(Beandroid.getInstalledApps(useLawnicons));
+        if (!allApps.length && useLawnicons) allApps = JSON.parse(Beandroid.getInstalledApps(false));
+      } catch (e) {
+        try { allApps = JSON.parse(Beandroid.getInstalledApps(false)); } catch (e2) { allApps = []; }
+      }
     }
     if (allApps.length && folders.every(f => !f.pkgs || f.pkgs.length === 0)) autoSortFolders(false);
     renderApps();
@@ -545,9 +583,19 @@
   function runCmd() {
     const inp = document.getElementById('termIn'), out = document.getElementById('termOut'), raw = inp.value.trim(); inp.value = ''; if (!raw) return;
     out.textContent += '\n$ ' + raw + '\n'; const cmd = raw.toLowerCase();
+    if (cmd === 'errorrp') {
+      let rawLen = 'no bridge';
+      try { if (window.Beandroid) rawLen = Beandroid.getInstalledApps(useLawnicons).length + ' chars'; } catch (e) { rawLen = 'ERR: ' + e.message; }
+      out.textContent += '=== BOSP 17.1 ERROR REPORT ===\n';
+      out.textContent += 'Bridge: ' + (window.Beandroid ? 'CONNECTED' : 'MISSING') + '\n';
+      out.textContent += 'Loaded Apps: ' + allApps.length + ' | Raw JSON: ' + rawLen + '\n';
+      out.textContent += 'Lawnicons: ' + useLawnicons + ' | Folders: ' + folders.length + '\n';
+      out.textContent += 'Captured Errors (' + window._beanErrs.length + '):\n' + (window._beanErrs.length ? window._beanErrs.join('\n') : '✅ Zero JS runtime errors!') + '\n';
+      return;
+    }
     if (cmd === 'help') out.textContent += 'help, neofetch, apps, wallpaper, lawnicons, passwd <4digits>, color <#hex>, lock, clear\n';
     else if (cmd === 'clear') out.textContent = '';
-    else if (cmd === 'neofetch') out.textContent += 'Beandroid OS 17.0 (BOSP)\nHost: ' + (window.Beandroid ? Beandroid.getDeviceSummary() : 'Android') + '\nApps: ' + allApps.length + '\n';
+    else if (cmd === 'neofetch') out.textContent += 'Beandroid OS 17.1 (BOSP)\nHost: ' + (window.Beandroid ? Beandroid.getDeviceSummary() : 'Android') + '\nApps: ' + allApps.length + '\n';
     else if (cmd === 'wallpaper') { if (window.Beandroid) Beandroid.pickWallpaper(); }
     else if (cmd === 'lawnicons') toggleLawnicons();
     else if (cmd === 'lock') lockToggle(true);
