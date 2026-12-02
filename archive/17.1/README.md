@@ -1,34 +1,20 @@
-# 🌱 Beandroid OS 17.1 (BOSP 17.1)
+# 🌱 Beandroid OS 17.1 (BOSP 17.1) [Archived]
 
-**Beandroid OS 17.1** is a lightweight, root-powered custom Android desktop environment, overlay SystemUI, lock screen, and live plugin ecosystem built from scratch in **~2,831 lines** of native Java, HTML5, CSS, and JavaScript—engineered to run at a **locked 60 FPS** on low-power tablets like the **Amazon Fire HD 8 Plus (MT8168)** running LineageOS.
-
----
-
-## ✨ What's New in 17.1
-
-* **💎 60 FPS Optical Liquid Glass Engine:** Multi-pass native `RenderScript` Gaussian wallpaper refraction with sub-pixel coordinate alignment, 3D convex beveled glass rings, and zero scroll paint invalidation.
-* **🧩 BTD6-Style GitHub Mod Helper:** One-tap community plugin browser, live GitHub repo sync (`kikibeaniambean/BeandroidMods`), instant updates, and per-mod version rollback (`⏪ Prev`).
-* **🎛️ Unified Native Control & Notification Shade:** Zero-latency 60 FPS overlay shade (`BeanNavService`) with instant Wi-Fi, Bluetooth, Brightness, Volume, and live Android notifications.
-* **🔒 Dedicated Root Lock Screen (`BeanLockActivity`):** Full-screen 4-digit PIN keypad with hardware-blurred wallpaper backdrop, lock-state persistence, and system key interception.
-* **⏪ Automatic Update & Rollback Safety (`./rollback.sh`):** Automatically snapshots your previous working build and APK before every `./deploy.sh` run so you can revert in one command.
-* **🎨 Bundled Lawnicons & Custom Desktop Widgets:** Built-in monochrome Lawnicons theming, auto-sorting folders, live FPS monitor, Savings Goal tracker, and interactive BOSP Terminal.
+**Beandroid OS 17.1** is the archived `17.1` milestone of the lightweight, root-powered custom Android desktop shell and overlay SystemUI built for the **Amazon Fire HD 8 Plus (MT8168)** running LineageOS.
 
 ---
 
-## 🚀 Quick Build & Deploy (Linux / macOS)
+## ✨ Features in 17.1
 
-Requires **Android SDK (`build-tools` + `platform-tools`)**, **JDK 17+**, and a rooted Android tablet over ADB:
+* **🎨 Bundled Monochrome Lawnicons & Auto-Sort Folders:** Built-in icon theming, custom app folders, and instant search filtering.
+* **🎛️ Custom Navigation Bar & Overlay Shade (`BeanNavService`):** Customizable bottom navigation bar buttons, sizing, and slide-down control shade.
+* **⚙️ Material You Settings & Persistent Backup:** Accent color picker, wallpaper dim slider, icon size adjustment, and `/sdcard/.beandroid_backup.json` auto-restore.
+* **💻 Interactive BOSP Terminal & Desktop Widgets:** Live FPS meter, Savings Goal widget, and root shell terminal.
+
+---
+
+## 🚀 Quick Build & Deploy
 
 ```bash
-# Build APK, auto-provision permissions/overlays, and launch on your device
 ./deploy.sh 10.0.0.252:5555
-
-# Revert to the previous working build & APK at any time
-./rollback.sh 10.0.0.252:5555
 ```
-
----
-
-## 🧩 Community Mods (`BeandroidMods`)
-
-Want to build or submit your own live `.js` mod for Beandroid OS? Check out **[kikibeaniambean/BeandroidMods](https://github.com/kikibeaniambean/BeandroidMods)** and run `./submit-mod.sh` (Linux/macOS) or `.\submit-mod.ps1` (Windows) to generate and submit a mod Pull Request in seconds!
