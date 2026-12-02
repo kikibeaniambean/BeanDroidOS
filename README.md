@@ -12,7 +12,7 @@
 * **🔒 Dedicated Root Lock Screen (`BeanLockActivity`):** Full-screen 4-digit PIN keypad with hardware-blurred wallpaper backdrop, lock-state persistence, and system key interception.
 * **⏪ Automatic Update & Rollback Safety (`./rollback.sh`):** Automatically snapshots your previous working build and APK before every `./deploy.sh` run so you can revert in one command.
 * **🎨 Bundled Lawnicons & Custom Desktop Widgets:** Built-in monochrome Lawnicons theming, auto-sorting folders, live FPS monitor, Savings Goal tracker, and interactive BOSP Terminal.
-* **Gradient Performance Boost
+* **Gradient Performance Boost:** Added Gradients to **Boost** Performance
 ---
 
 ## 🚀 Quick Build & Deploy (Linux / macOS)
