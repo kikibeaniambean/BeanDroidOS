@@ -1,0 +1,8 @@
+build/
+*.apk
+*.jks
+*.keystore
+.gradle/
+github_upload/
+assets/lawnicons/
+BeandroidMods/
