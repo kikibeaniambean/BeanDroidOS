@@ -23,20 +23,33 @@
 * **🔒 Dedicated Root Lock Screen (`BeanLockActivity`):** Full-screen 4-digit PIN keypad with hardware-blurred wallpaper backdrop, lock-state persistence, and system key interception.
 * **⏪ Automatic Update & Rollback Safety (`./rollback.sh`):** Automatically snapshots your previous working build and APK before every `./deploy.sh` run so you can revert in one command.
 * **🎨 Bundled Lawnicons & Custom Desktop Widgets:** Built-in monochrome Lawnicons theming, auto-sorting folders, live FPS monitor, Savings Goal tracker, and interactive BOSP Terminal.
-* **⚡ Gradient Performance Boost:**
+* **⚡ Gradient Performance Boost:** Pre-baked hardware gradient and blur caching so overlays and scrolling stay locked at 60 FPS with zero frame drops.
 
 ---
 
-## 🚀 Quick Build & Deploy (Linux / macOS)
+## 🚀 Quick Build & Deploy
 
-Requires **Android SDK (`build-tools` + `platform-tools`)**, **JDK 17+**, and a rooted Android tablet over ADB:
+Requires **Android SDK (`build-tools` + `platform-tools`)**, **JDK 17+**, and a rooted Android tablet over **USB ADB** or **Wireless ADB**:
 
+### Linux / macOS (`deploy.sh`)
 ```bash
-# Build APK, auto-provision permissions/overlays, and launch on your device
+# USB ADB (default single connected device)
+./deploy.sh
+
+# Wireless ADB
 ./deploy.sh <DEVICE_IP>:5555
 
 # Revert to the previous working build & APK at any time
-./rollback.sh <DEVICE_IP>:5555
+./rollback.sh
+```
+
+### Windows PowerShell (`deploy.ps1`)
+```powershell
+# USB ADB (default single connected device)
+.\deploy.ps1
+
+# Wireless ADB
+.\deploy.ps1 <DEVICE_IP>:5555
 ```
 
 ---
