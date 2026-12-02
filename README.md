@@ -2,6 +2,17 @@
 
 **Beandroid OS 17.2** is a lightweight, root-powered custom Android desktop environment, overlay SystemUI, lock screen, and live plugin ecosystem built from scratch in **~2,831 lines** of native Java, HTML5, CSS, and JavaScript—engineered to run at a **locked 60 FPS** on low-power tablets like the **Amazon Fire HD 8 Plus (MT8168)** running LineageOS.
 
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/cd4cd972-b67d-47db-a1ef-2d11616ffc8f" alt="Desktop Environment" /></td>
+    <td><img src="https://github.com/user-attachments/assets/b4f7274b-5b7b-4f8e-8cab-80ad5758792d" alt="Control & Notification Shade" /></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/f0e4f369-2a09-4e1d-9be1-0902c2c2232d" alt="Mod Helper & Settings" /></td>
+    <td><img src="https://github.com/user-attachments/assets/a2ffcd68-ce94-40a6-9008-dc13bb98f516" alt="Root Lock Screen" /></td>
+  </tr>
+</table>
+
 ---
 
 ## ✨ What's New in 17.2
@@ -12,7 +23,8 @@
 * **🔒 Dedicated Root Lock Screen (`BeanLockActivity`):** Full-screen 4-digit PIN keypad with hardware-blurred wallpaper backdrop, lock-state persistence, and system key interception.
 * **⏪ Automatic Update & Rollback Safety (`./rollback.sh`):** Automatically snapshots your previous working build and APK before every `./deploy.sh` run so you can revert in one command.
 * **🎨 Bundled Lawnicons & Custom Desktop Widgets:** Built-in monochrome Lawnicons theming, auto-sorting folders, live FPS monitor, Savings Goal tracker, and interactive BOSP Terminal.
-* **⚡Gradient Performance Boost:** Added Gradients to **Boost** Performance
+* **⚡ Gradient Performance Boost:** Hardware-accelerated CSS gradients replace expensive software shadow passes to keep frame times locked under 16.6ms.
+
 ---
 
 ## 🚀 Quick Build & Deploy (Linux / macOS)
@@ -21,10 +33,10 @@ Requires **Android SDK (`build-tools` + `platform-tools`)**, **JDK 17+**, and a 
 
 ```bash
 # Build APK, auto-provision permissions/overlays, and launch on your device
-./deploy.sh 10.0.0.252:5555
+./deploy.sh <DEVICE_IP>:5555
 
 # Revert to the previous working build & APK at any time
-./rollback.sh 10.0.0.252:5555
+./rollback.sh <DEVICE_IP>:5555
 ```
 
 ---
